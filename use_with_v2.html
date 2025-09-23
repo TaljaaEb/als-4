@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Send Line Items</title></head>
+<body>
+  <h1>Sending Line Items...</h1>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const payload = {
+        line_items: [
+          "ManualItem 001 Sunglass x1 20.00",
+          "ManualItem 002 Hat x2 10.00"
+        ]
+      };
+
+      fetch('http://localhost:8443/itemlines', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(r => r.text())
+      .then(console.log)
+      .catch(console.error);
+    });
+  </script>
+</body>
+</html>
